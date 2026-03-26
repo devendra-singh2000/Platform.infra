@@ -1,0 +1,30 @@
+workspace:
+  aws:
+    account_id: 99999999999
+    role: ""
+    region: "us-east-1"
+  common:
+    environment: "non-prod"
+    tags:
+      "Module": "SECRET-MANAGER"
+
+  secret:
+    drupal-app:
+      DATABASE_NAME: "NA"
+      DATABASE_USERNAME: "NA"
+      DATABASE_PASSWORD: "NA"
+      DATABASE_HOST: "NA"
+      DATABASE_PORT: "NA"
+      S3_BUCKET_NAME: "NA"
+      S3_BUCKET_REGION_NAME: "NA"
+    fluent-bit:
+      ES_HOST: "NA"
+      ES_PORT: "NA"
+    telegraf:
+      INFLUXDB_HOST: "NA"
+      INFLUXDB_PORT: "NA"
+      INFLUXDB_BUCKET: "NA"
+      INFLUXDB_ORGANIZATION: "NA"
+      INFLUXDB_TOKEN: "NA"
+      
+

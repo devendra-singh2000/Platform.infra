@@ -1,0 +1,20 @@
+workspace:
+  aws:
+    account_id: 99999999999
+    role: "terraform-assume-role"
+    region: "us-east-1"
+  common:
+    environment: "non-prod"
+    tags:
+      "Module": "S3"
+
+  s3:
+    names:
+      app:
+        object_ownership: "BucketOwnerPreferred"
+        acl: "private"
+        block_public_acls: true
+        ignore_public_acls: true
+        block_public_policy: true
+        restrict_public_buckets: true
+        distribution_id: ""

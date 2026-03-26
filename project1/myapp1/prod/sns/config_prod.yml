@@ -1,0 +1,18 @@
+workspace:
+  aws:
+    account_id: 99999999999
+    role: "terraform-assume-role"
+    region: "us-east-1"
+  common:
+    environment: "prod"
+    tags:
+      "Module": "ECR"
+
+  sns:
+    names:
+      infra-alert:
+        display_name: "Infra Alert"
+      info-alert:
+        display_name: "Info Alert"
+      error-alert:
+        display_name: "Error Alert"

@@ -1,0 +1,61 @@
+workspace:
+  aws:
+    account_id: 99999999999
+    role: ""
+    region: "us-east-1"
+  common:
+    environment: "non-prod"
+    tags:
+      "Module": "EC2/SG"
+
+  security_group:
+    jenkins:
+      outbound:
+        - from_port: 22
+          to_port: 22
+          protocol: "tcp"
+          cidr_blocks: ["52.66.18.191/32"]
+          description: "Allow Gitlab access"
+        - from_port: 443
+          to_port: 443
+          protocol: "tcp"
+          cidr_blocks: ["0.0.0.0/0"]
+          description: "Allow download packages temporarily"
+        - from_port: 80
+          to_port: 80
+          protocol: "tcp"
+          cidr_blocks: ["0.0.0.0/0"]
+          description: "Allow download packages temporarily"
+    vpn:
+      inbound:
+        - from_port: 443
+          to_port: 443
+          protocol: "tcp"
+          cidr_blocks: ["182.71.160.186/32", "61.12.91.218/32"]
+          description: "Allow TTN VPN"
+        - from_port: 18415
+          to_port: 18415
+          protocol: "udp"
+          cidr_blocks: ["0.0.0.0/0"]
+          description: "VPN connection UDP ports access"
+      outbound:
+        - from_port: 443
+          to_port: 443
+          protocol: "tcp"
+          cidr_blocks: [ "0.0.0.0/0" ]
+          description: "Allow download packages temporarily"
+    elasticsearch_kibana:
+      outbound:
+        - from_port: 443
+          to_port: 443
+          protocol: "tcp"
+          cidr_blocks: [ "0.0.0.0/0" ]
+          description: "Allow download packages temporarily"
+    grafana:
+      outbound:
+        - from_port: 443
+          to_port: 443
+          protocol: "tcp"
+          cidr_blocks: [ "0.0.0.0/0" ]
+          description: "Allow download packages temporarily"
+

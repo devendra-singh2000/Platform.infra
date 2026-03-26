@@ -1,0 +1,32 @@
+workspace:
+  aws:
+    account_id: 99999999999
+    role: "terraform-assume-role"
+    region: "us-east-1"
+  common:
+    environment: "prod"
+    tags:
+      "Module": "ECS/ECR"
+
+  ecr:
+    names:
+      base-image:
+        all_image_expire_count: 90
+        untagged_image_expire_count: 1
+        scan_on_push: true
+      drupal-app:
+        all_image_expire_count: 90
+        untagged_image_expire_count: 1
+        scan_on_push: true
+      fluent-bit:
+        all_image_expire_count: 90
+        untagged_image_expire_count: 1
+        scan_on_push: true
+      telegraf:
+        all_image_expire_count: 90
+        untagged_image_expire_count: 1
+        scan_on_push: true
+      drupal-admin:
+        all_image_expire_count: 45
+        untagged_image_expire_count: 1
+        scan_on_push: true

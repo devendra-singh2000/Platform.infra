@@ -1,0 +1,6 @@
+common:
+  project_name_prefix: "generic"
+  project: "Generic"
+  tags:
+    "Feature": "app-services"
+    "Project": "Generic"

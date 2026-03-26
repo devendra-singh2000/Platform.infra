@@ -1,0 +1,71 @@
+workspace:
+  aws:
+    account_id: 99999999999
+    role: "terraform-assume-role"
+    region: "us-east-1"
+  common:
+    environment: "non-prod"
+    tags:
+      "Module": "EKS"
+
+  eks_cluster:
+    environment: "non-prod"
+    version: "1.27"
+    cluster_endpoint_private_access: true
+    cluster_endpoint_public_access: false
+
+    cluster_addons:
+      aws-ebs-csi-driver:
+        resolve_conflicts: "OVERWRITE"
+        addon_version: "v1.17.0-eksbuild.1"
+      vpc-cni:
+        resolve_conflicts: "OVERWRITE"
+        addon_version: "v1.12.6-eksbuild.1"
+      kube-proxy:
+        resolve_conflicts: "OVERWRITE"
+        addon_version: "v1.26.2-eksbuild.1"
+      coredns:
+        resolve_conflicts: "OVERWRITE"
+        addon_version: "v1.9.3-eksbuild.2"
+    cluster_enabled_log_types:
+      - "api"
+      - "audit"
+      - "authenticator"
+      - "controllerManager"
+      - "scheduler"
+    eks_managed_node_groups:
+      dev:
+        name: "dev-generic"
+        ami_type: "AL2_ARM_64"
+        launch_template_name: "dev-generic"
+        tags:
+          "Name": "dev-generic"
+        launch_template_tags:
+          "Name": "dev-generic"
+        labels:
+          "ENV": "dev"
+        desired_size: 1
+        min_size: 1
+        max_size: 1
+        disk_size: 50
+        key_name: "non-prod-generic"
+        instance_types:
+          - "m6g.xlarge"
+          - "t4g.xlarge"
+          - "r6g.xlarge"
+          - "c6g.xlarge"
+          - "m6g.large"
+          - "t4g.large"
+          - "c6g.large"
+          - "r6g.large"
+          - "t4g.2xlarge"
+          - "m6g.2xlarge"
+        capacity_type: "SPOT"
+
+    serviceaccount:
+      enabled: false
+      use_existing_service_account: "false"
+      service_account_name: "aws-load-balancer-controller"
+      role_name: "dev-generic-alb-role"
+    iam:
+      path: "/"
